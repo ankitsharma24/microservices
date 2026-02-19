@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/user/**
+
+        - id: hotel-service
+          uri: lb://HOTEL-SERVICE
+          predicates:
+            - Path=/hotel/**
+
+        - id: rating-service
+          uri: lb://RATING-SERVICE
+          predicates:
+            - Path=/rating/**
+
+#  security:
+#    oauth2:
+#      client:
+#        registration:
+#          okta:
+#            authorization-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/oauth/token
+#            token-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/oauth/token
+#            issuer-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/oauth/token
+#            client-name: Okta
+##            client-id: 259626785707-laq5juqppfeq5g8rb3jgk5f3ejbspa9h.apps.googleusercontent.com
+##            client-secret: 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
+#            client-id: lICpYZ4HBSijgfxvFnvlCQT7Q807ehrK
+#            client-secret: 0sZdDrifaK75oqJkDZutH6t2J5oxjX5ghYHS87wqIKPDsaG5XPuTtXuKXlaUdPb0
+#            scope: profile,email,openid
+#        provider:
+#            okta:
+#                authorization-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/authorize
+#                token-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/oauth/token
+#                client-id: lICpYZ4HBSijgfxvFnvlCQT7Q807ehrK
+#                client-secret: 0sZdDrifaK75oqJkDZutH6t2J5oxjX5ghYHS87wqIKPDsaG5XPuTtXuKXlaUdPb0
+#                scope: profile,email,openid
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    fetchRegistry: true
+    registerWithEureka: true
+  instance:
+    hostname: localhost
+    preferIpAddress: true
+
+
+server:
+  port: 8084
+
+#okta:
+#  oauth2:
+#    issuer: https://dev-f50uu6jaztgmj1iq.us.auth0.com/api/v2/
+##    issuer: https://dev-f50uu6jaztgmj1iq.us.auth0.com/oauth2/default
+#    audience: https://dev-f50uu6jaztgmj1iq.us.auth0.com/api/v2/
+#    client-id: lICpYZ4HBSijgfxvFnvlCQT7Q807ehrK
+#    client-secret: 0sZdDrifaK75oqJkDZutH6t2J5oxjX5ghYHS87wqIKPDsaG5XPuTtXuKXlaUdPb0
+#    scope: openid profile email offline_access
