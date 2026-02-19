@@ -20,28 +20,6 @@ spring:
           predicates:
             - Path=/rating/**
 
-#  security:
-#    oauth2:
-#      client:
-#        registration:
-#          okta:
-#            authorization-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/oauth/token
-#            token-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/oauth/token
-#            issuer-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/oauth/token
-#            client-name: Okta
-##            client-id: XXXXXXXXXXXXXXXX
-##            client-secret: XXXXXXXXXXXXXXX
-#            client-id: XXXXXXXXXXXXXXX
-#            client-secret: XXXXXXXXXXXXXXX
-#            scope: profile,email,openid
-#        provider:
-#            okta:
-#                authorization-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/authorize
-#                token-uri: https://dev-f50uu6jaztgmj1iq.us.auth0.com/oauth/token
-#                client-id: XXXXXXXXXXXXXXX
-#                client-secret: XXXXXXXXXXXXXXX
-#                scope: profile,email,openid
-
 
 eureka:
   client:
